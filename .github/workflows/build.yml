@@ -12,7 +12,7 @@ jobs:
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
-          java-version: ${{ matrix.mc == '1.20.4' && 17 || 21 }}
+                    java-version: ${{ matrix.mc == '1.20.4' && 17 || startsWith(matrix.mc, 'fabric') && 25 || 21 }}
       - run: unzip -o rblock-${{ matrix.mc }}-src.zip -d project
       - run: bash gradlew build
         working-directory: project
